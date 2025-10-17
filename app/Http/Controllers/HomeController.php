@@ -25,13 +25,21 @@ class HomeController extends Controller
     {
         return view('home');
     }
-    public function adminHome(){
+        public function adminHome(){
             $users = \App\Models\User::all();
             return view('admin.adminDash', ['users' => $users]);
         }
 
         public function coordinatorDash()
-{
-    return view('coordinator.coordinatorDash');
-}
+        {
+         return view('coordinator.coordinatorDash');
+        }
+
+        public function traineeDash()
+        {
+                $projects = auth()->user()->projects;
+                return view('trainee.traineeDash', compact('projects'));
+
+        }
+
     }

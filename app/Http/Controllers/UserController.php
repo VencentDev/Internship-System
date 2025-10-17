@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Assignment;
+use App\Models\Project;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -43,11 +45,11 @@ class UserController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
-    {
-        //
-    }
-
+    public function edit($id)
+{
+    $user = User::find($id);
+    return view('admin.edit.user_edit', compact('user'));
+}
     /**
      * Update the specified resource in storage.
      */
@@ -78,10 +80,21 @@ class UserController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(User $user)
     {
-        //
+        // Delete all assignments and their related submitted tasks that reference the user
+        $assignments = Assignment::where('coord_id', $user->id)->get();
+        foreach ($assignments as $assignment) {
+            $assignment->submittedTasks()->delete();
+            $assignment->delete();
+        }
+
+        // Now you can delete the user
+        $user->delete();
+
+        return redirect('admin/home')->with('success','User deleted successfully');
     }
+
     public function showCoordinators()
 {
     $coordinators = User::where('role', 'coordinator')->get();
@@ -92,5 +105,11 @@ public function showTrainees()
 {
     $trainees = User::where('role', 'trainee')->get();
     return view('admin.studentsTable', compact('trainees'));
+}
+
+public function showAdmins()
+{
+    $admins = User::where('role', 'admin')->get();
+    return view('admin.adminTable', compact('admins'));
 }
 }

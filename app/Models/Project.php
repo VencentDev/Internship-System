@@ -12,10 +12,21 @@ class Project extends Model
     protected $fillable =[
         'proj_name',
         'image',
-        'coordinator'
+        'coord_id'
     ];
     public function coordinator()
-{
+    {
     return $this->belongsTo(User::class, 'coord_id');
+    }
+
+
+    public function assignments()
+    {
+    return $this->hasMany(Assignment::class, 'proj_id');
+    }
+
+    public function trainees()
+{
+    return $this->belongsToMany(User::class, 'project_user', 'proj_id', 'user_id');
 }
 }

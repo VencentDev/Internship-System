@@ -1,156 +1,106 @@
 <!DOCTYPE html>
     <html lang="en">
     <head>
-      <title>Job Dashboard | By Code Info</title>
+      <title>Internship System</title>
       <link rel="stylesheet" href="<?php echo asset('css/coordinator/coordinatorDash.css')?>">
-      <link rel="stylesheet" href="style.css" />
       <!-- Font Awesome Cdn Link -->
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     </head>
     <body>
       <div class="container">
         <nav>
           <div class="navbar">
             <div class="logo">
-              <img src="/pic/logo.jpg" alt="">
-              <h1>jobs</h1>
+              <h1>coordinator</h1>
             </div>
             <ul>
-              <li><a href="#">
+              <li><a href="{{ route('coordinator.coordinatorDash') }}">
                 <i class="fas fa-user"></i>
-                <span class="nav-item">Dashboard</span>
-              </a>
+                <span class="nav-item">Home</span>
+            </a>
               </li>
-              <li><a href="#">
-                <i class="fas fa-chart-bar"></i>
-                <span class="nav-item">Analytics</span>
-              </a>
-              </li>
-              <li><a href="#">
-                <i class="fas fa-tasks"></i>
-                <span class="nav-item">Jobs Board</span>
-              </a>
-              </li>
-              <li><a href="#">
-                <i class="fab fa-dochub"></i>
-                <span class="nav-item">Documnents</span>
-              </a>
-              </li>
-              <li><a href="#">
-                <i class="fas fa-cog"></i>
-                <span class="nav-item">Setting</span>
-              </a>
-              </li>
-              <li><a href="#">
-                <i class="fas fa-question-circle"></i>
-                <span class="nav-item">Help</span>
-              </a>
-              </li>
-              <li><a href="#" class="logout">
-                <i class="fas fa-sign-out-alt"></i>
-                <span class="nav-item">Logout</span>
-              </a>
+              <li>
+                <a class="logout" href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                    <i class="fas fa-sign-out-alt"></i>
+                      <span class="nav-item"> {{ __('Logout') }}</span>
+                  </a>
+
+
+           <form id="logout-form" action="{{ route('logout') }}" method="POST" class="form-logout">
+               @csrf
+           </form>
               </li>
             </ul>
           </div>
         </nav>
 
         <section class="main">
-          <div class="main-body">
-            <h1>Tasks</h1>
 
-          <div class="search_bar">
-            <select name="" id="">
-              <option>Category</option>
-              <option>Web Design</option>
-              <option>App Design</option>
-              <option>App Development</option>
-            </select>
-            <select class="filter">
-              <option>Filter</option>
-            </select>
-          </div>
+<div class="tabset">
+    <!-- Tab 1 -->
+    <input type="radio" name="tabset" id="tab1" aria-controls="marzen" checked>
+    <label for="tab1">Projects</label>
+    <!-- Tab 2 -->
+    <input type="radio" name="tabset" id="tab2" aria-controls="rauchbier">
+    <label for="tab2">Create Project</label>
+    <!-- Tab 3 -->
 
-          <div class="job_card">
-            <div class="job_details">
-              <div class="img">
-                <i class="fab fa-google-drive"></i>
-              </div>
-              <div class="text">
-                <h2>UX Designer</h2>
-                <span>Google Drive - Junior Post</span>
-              </div>
-            </div>
-            <div class="job_salary">
-              <h4>$6.7 - $12.5k /yr</h4>
-              <span>1 days ago</span>
-            </div>
-          </div>
+    <div class="tab-panels">
 
-          <div class="job_card">
-            <div class="job_details">
-              <div class="img">
-                <i class="fab fa-google"></i>
-              </div>
-              <div class="text">
-                <h2>JavaScript Developer</h2>
-                <span>Google - Senior Post</span>
-              </div>
-            </div>
-            <div class="job_salary">
-              <h4>$8.7 - $13.2k /yr</h4>
-              <span>2 days ago</span>
-            </div>
-          </div>
 
-          <div class="job_card">
-            <div class="job_details">
-              <div class="img">
-                <i class="fab fa-facebook"></i>
-              </div>
-              <div class="text">
-                <h2>Product Developer</h2>
-                <span>Facbook - Manager Post</span>
-              </div>
-            </div>
-            <div class="job_salary">
-              <h4>$11 - $18.5k /yr</h4>
-              <span>2 days ago</span>
-            </div>
-          </div>
+      <section id="marzen" class="tab-panel">
+        <div class="container1">
 
-          <div class="job_card">
-            <div class="job_details">
-              <div class="img">
-                <i class="fab fa-git-alt"></i>
-              </div>
-              <div class="text">
-                <h2>Programmer</h2>
-                <span>Github - Juni Post</span>
-              </div>
-            </div>
-            <div class="job_salary">
-              <h4>$6 - $11.5k /yr</h4>
-              <span>3 days ago</span>
-            </div>
-          </div>
+            <h1 class="heading1">Projects</h1>
 
-          <div class="job_card">
-            <div class="job_details">
-              <div class="img">
-                <i class="fab fa-youtube"></i>
-              </div>
-              <div class="text">
-                <h2>React.js Expert</h2>
-                <span>Youtube - VIP</span>
-              </div>
+            <div class="box-container1">
+                @foreach($projects as $project)
+                <div class="box1">
+                    <img src="{{ asset('images/' . $project->image) }}" alt="{{ $project->proj_name }}">
+                    <h3>{{ $project->proj_name }}</h3>
+                    <p>{{ $project->coordinator->name }}</p>
+                    <a href="{{ route('projects.show', $project->proj_id) }}" class="btn1"><i class="fa-solid fa-eye"></i></a>
+                    <a href="{{ route('projects.edit', $project->proj_id) }}" class="btn1-edit"><i class="fa-solid fa-pencil"></i></a>
+                    <form class="form-delete" action="{{ route('projects.destroy', $project->proj_id) }}" method="POST">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn1-delete"><i class="fa-solid fa-trash"></i></button>
+                    </form>
+                </div>
+                @endforeach
             </div>
-            <div class="job_salary">
-              <h4>$12.5 - $25.5k /yr</h4>
-              <span>4 days ago</span>
-            </div>
-          </div>
+
         </div>
+
+
+    </section>
+
+
+      <section id="rauchbier" class="tab-panel">
+        <div class="body">
+            <form action="{{ route('projects.store') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <h2>Add Project</h2>
+                <div class="form-group">
+                    <label for="proj_name">Project Name</label>
+                    <input type="text" id="proj_name" name="proj_name" placeholder="Enter project name">
+                </div>
+                <div class="form-group">
+                    <label for="image">Upload Image</label>
+                    <input type="file" id="image" name="image">
+                </div>
+                <div class="form-group submit-btn">
+                    <input type="submit" value="Submit">
+                </div>
+            </form>
+        </div>
+      </section>
+
+
+    </div>
+
+  </div>
+
         </section>
       </div>
 

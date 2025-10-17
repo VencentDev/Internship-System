@@ -18,7 +18,7 @@ return new class extends Migration
             $table->date('due_date');
             $table->foreignId('coord_id');
             $table->foreignId('proj_id');
-            $table->foreign('proj_id')->references('proj_id')->on('projects');
+            $table->foreign('proj_id')->references('proj_id')->on('projects')->onDelete('cascade');
             $table->foreign('coord_id')->references('id')->on('users');
             $table->timestamps();
         });

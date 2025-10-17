@@ -33,7 +33,7 @@
             <div class="input-boxes">
               <div class="input-box">
                 <i class="fas fa-envelope"></i>
-                <input id="email" type="email" class="@error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
+                <input id="email" type="email" class="@error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" placeholder="Email" required autocomplete="email" autofocus>
             </div>
             @error('email')
             <span class="invalid-feedback" role="alert">
@@ -43,7 +43,7 @@
 
               <div class="input-box">
                 <i class="fas fa-lock"></i>
-                <input id="password" type="password" class=" @error('password') is-invalid @enderror" name="password" required autocomplete="current-password">
+                <input id="password" type="password" class=" @error('password') is-invalid @enderror" name="password" placeholder="Password" required autocomplete="current-password">
             </div>
             @error('password')
             <span class="invalid-feedback" role="alert">
@@ -81,7 +81,7 @@
             <div class="input-boxes">
               <div class="input-box">
                 <i class="fas fa-user"></i>
-                <input id="name" type="text" class="@error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" required autocomplete="name" autofocus>
+                <input id="name" type="text" class="@error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" placeholder="Name" required autocomplete="name" autofocus>
             </div>
             @error('name')
             <span class="invalid-feedback" role="alert">
@@ -91,7 +91,7 @@
 
               <div class="input-box">
                 <i class="fas fa-envelope"></i>
-                <input id="email" type="email" class=" @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email">
+                <input id="email" type="email" class=" @error('email') is-invalid @enderror" name="email" value="{{ old('email') }} "placeholder="Email" required autocomplete="email">
             </div>
             @error('email')
             <span class="invalid-feedback" role="alert">
@@ -101,7 +101,7 @@
 
               <div class="input-box">
                 <i class="fas fa-lock"></i>
-                <input id="password" type="password" class=" @error('password') is-invalid @enderror" name="password" required autocomplete="new-password">
+                <input id="password" type="password" class=" @error('password') is-invalid @enderror" name="password" placeholder="Password" required autocomplete="new-password">
             </div>
             @error('password')
             <span class="invalid-feedback" role="alert">
@@ -111,7 +111,7 @@
 
               <div class="input-box">
                 <i class="fas fa-lock"></i>
-                <input id="password-confirm" type="password" name="password_confirmation" required autocomplete="new-password">
+                <input id="password-confirm" type="password" name="password_confirmation" placeholder="Confirm Password" required autocomplete="new-password">
               </div>
 
 

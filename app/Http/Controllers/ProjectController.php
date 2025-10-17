@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use Illuminate\Http\Request;
-
+use App\Models\User;
 class ProjectController extends Controller
 {
     /**
@@ -52,31 +52,82 @@ class ProjectController extends Controller
      */
     public function show(Project $project)
     {
-        return view('coordinator.assignment', compact('project'));
+    $assignments = $project->assignments;
+    $trainees = User::where('role', 'trainee')->get();
+    return view('coordinator.assignments',compact('project', 'assignments', 'trainees'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
+    public function showForTrainee(Project $project)
+    {
+        $assignments = $project->assignments;
+        $trainees = $project->trainees;
+        return view('trainee.traineeTasks', compact('project', 'assignments', 'trainees'));
+    }
+
+
     public function edit(Project $project)
     {
-        //
+        return view('coordinator.edit.project_edit', compact('project'));
     }
 
     /**
      * Update the specified resource in storage.
      */
     public function update(Request $request, Project $project)
-    {
-        //
+{
+    $request->validate([
+        'proj_name' => 'required',
+        'image' => 'sometimes|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+    ]);
+
+    if ($request->hasFile('image')) {
+        $imageName = time().'.'.$request->image->extension();
+        $request->image->move(public_path('images'), $imageName);
+        $project->image = $imageName;
     }
+
+    $project->proj_name = $request->proj_name;
+    $project->save();
+
+    return redirect('coordinator/coordinatorDash')->with('success', 'Project updated successfully.');
+}
 
     /**
      * Remove the specified resource from storage.
      */
     public function destroy(Project $project)
-   {
-       $project->delete();
-       return redirect('coordinator/coordinatorDash')->with('success', 'Project deleted successfully.');
-   }
+{
+    $project->trainees()->detach();
+    $project->assignments()->delete();
+    $project->delete();
+
+    return redirect('coordinator/coordinatorDash')->with('success', 'Project deleted successfully.');
+}
+
+public function addTrainee(Request $request, Project $project)
+{
+    $request->validate([
+        'user_id' => 'required|exists:users,id',
+    ]);
+
+    if ($project->trainees()->where('users.id', $request->user_id)->exists()) {
+        session()->flash('error', 'Trainee is already in the project.');
+        return back();
+    }
+
+    $project->trainees()->attach($request->user_id);
+
+    return back()->with('success','Trainee added successfully.');
+}
+
+public function removeTrainee(Request $request, Project $project)
+{
+    $request->validate([
+        'user_id' => 'required|exists:users,id',
+    ]);
+
+    $project->trainees()->detach($request->user_id);
+
+    return back()->with('success','Trainee removed successfully.');
+}
 }

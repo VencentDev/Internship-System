@@ -44,4 +44,12 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
 
+   public function projects()
+    {
+    return $this->belongsToMany(Project::class, 'project_user', 'user_id', 'proj_id');
+    }
+    public function submittedTasks()
+{
+    return $this->hasMany(submitted_task::class, 'trainee_id');
+}
 }

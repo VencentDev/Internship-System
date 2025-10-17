@@ -20,7 +20,7 @@ class iscoordinator
             return $next($request);
         }
         else{
-           return redirect('home')->with('error','Only admin can access this page');
+           return redirect('home')->with('error','Only coordinator can access this page');
         }
     }
 }

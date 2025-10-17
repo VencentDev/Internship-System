@@ -53,6 +53,9 @@ class LoginController extends Controller
             elseif(auth()->user()->role=='coordinator'){
                 return redirect()->route('coordinator.coordinatorDash');
             }
+            elseif(auth()->user()->role=='trainee'){
+                return redirect()->route('trainee.traineeDash');
+            }
             else{
                 return redirect()->route('home');
             }

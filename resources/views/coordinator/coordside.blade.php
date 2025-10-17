@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Responsive Sidebar</title>
+  <title>Internship System</title>
   <!-- Link Styles -->
   <link rel="stylesheet" href="<?php echo asset('css/coordinator/coordside.css')?>">
   <link rel="stylesheet" href="<?php echo asset('css/coordinator/coordinatorDash.css')?>">

@@ -1,155 +1,194 @@
-@extends('navbar')
-@section('dash')
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+    <title>Internship System</title>
     <link rel="stylesheet" href="<?php echo asset('css/admin/adminDash.css')?>">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-
+    <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+</head>
 <body>
-
-    <div class="container">
-        <!-- Sidebar Section -->
-        @include('sidebar')
-        <!-- End of Sidebar Section -->
-
-        <!-- Main Content -->
-        <main>
-
-
-            <h1>Analytics</h1>
-            <!-- Analyses -->
-            <div class="analyse">
-                <div class="sales">
-                    <div class="status">
-                        <div class="info">
-                            <h3>Total Users</h3>
-                            <h1>300</h1>
-                        </div>
-                        <div class="progresss">
-                            <svg>
-                                <circle cx="38" cy="38" r="36"></circle>
-                            </svg>
-                            <div class="percentage">
-                                <p>+81%</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="visits">
-                    <div class="status">
-                        <div class="info">
-                            <h3>Coordinators</h3>
-                            <h1>90</h1>
-                        </div>
-                        <div class="progresss">
-                            <svg>
-                                <circle cx="38" cy="38" r="36"></circle>
-                            </svg>
-                            <div class="percentage">
-                                <p>-48%</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="searches">
-                    <div class="status">
-                        <div class="info">
-                            <h3>Trainees</h3>
-                            <h1>210</h1>
-                        </div>
-                        <div class="progresss">
-                            <svg>
-                                <circle cx="38" cy="38" r="36"></circle>
-                            </svg>
-                            <div class="percentage">
-                                <p>+21%</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- End of Analyses -->
-
-            <!-- New Users Section -->
-            <div class="new-users">
-                <h2>New Users</h2>
-                <div class="user-list">
-                    <div class="user">
-                        <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png">
-                        <h2>Jack</h2>
-                        <p>54 Min Ago</p>
-                    </div>
-                    <div class="user">
-                        <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png">
-                        <h2>Amir</h2>
-                        <p>3 Hours Ago</p>
-                    </div>
-                    <div class="user">
-                        <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png">
-                        <h2>Ember</h2>
-                        <p>6 Hours Ago</p>
-                    </div>
-                    <div class="user">
-                        <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png">
-                        <h2>More</h2>
-                        <p>New User</p>
-                    </div>
-                </div>
-            </div>
-            <!-- End of New Users Section -->
-            <div class="recent-orders">
-                <h2>Recent Users</h2>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>User Type</th>
-                            <th>Email</th>
-                            <th>Delete</th>
-                            <th>Edit</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($users as $user)
-                            <tr>
-                                <td>{{ $user->id }}</td>
-                                <td>{{ $user->role }}</td> <!-- Replace 'user_type' with the actual column name for the user type in your users table -->
-                                <td>{{ $user->email }}</td>
-                                <td><a class="btn_delete"><span class="material-icons-sharp">
-                                    delete
-                                    </span>
-                                </a></td>
-                                 <!-- This will display the date when the user was created. Adjust as needed. -->
-                                <td>
-                                    <button class="btn_edit" data-toggle="modal" data-target="#ModalEdit{{ $user->id }}">
-                                    <span class="material-icons-sharp">
-                                    edit
-                                    </span></button>
-                                </td> <!-- Replace 'status' with the actual column name for the user status in your users table -->
-                            </tr>
-
-
-                        @endforeach
-                    </tbody>
-                </table>
-                @include('admin.edit.user_edit')
-            </div>
-            <!-- End of Recent Orders -->
-
-        </main>
-        <!-- End of Main Content -->
-
-        <!-- Right Section -->
-
-            <!-- End of Nav -->
+   <input type="checkbox" id="menu-toggle">
+    <div class="sidebar">
+        <div class="side-header">
+            <h3>M<span>odern</span></h3>
         </div>
 
+        <div class="side-content">
+            <div class="profile">
+                <div class="profile-img bg-img" style="background-image: url(img/3.jpeg)"></div>
+                <h4>Admin</h4>
+            </div>
+
+            <div class="side-menu">
+                <ul>
+                    <li>
+                       <a href="home" class="active">
+                            <span class="las la-home"></span>
+                            <small>Dashboard</small>
+                        </a>
+                    </li>
+                    <li>
+                       <a href="trainees" >
+                            <span class="las la-user-alt" class="active"></span>
+                            <small>Trainees</small>
+                        </a>
+                    </li>
+                    <li>
+                       <a href="coordinators">
+                            <span class="las la-user-tie"></span>
+                            <small>Coordinators</small>
+                        </a>
+                    </li>
+                    <li>
+                       <a href="admins">
+                            <span class="las la-id-badge"></span>
+                            <small>Admins</small>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+
+        <header>
+            <div class="header-content">
+                <label for="menu-toggle">
+                    <span class="las la-bars"></span>
+                </label>
+
+                <div class="header-menu">
+
+
+                    <div class="user">
+                        <div class="bg-img" style="background-image: url(img/1.jpeg)"></div>
+
+                        <span class="las la-power-off"></span>
+                        <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                            <span> {{ __('Logout') }}</span>
+                        </a>
+
+                     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                         @csrf
+                     </form>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+        <main>
+
+            <div class="page-header">
+                <h1>Dashboard</h1>
+                <small>Home / Dashboard</small>
+            </div>
+
+            <div class="page-content">
+
+                <div class="records table-responsive">
+
+                    <div class="record-header">
+                        <div class="add">
+                            <span>Sort By</span>
+<select name="sort" id="sort">
+    <option value="id">ID</option>
+    <option value="name">Name</option>
+</select>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+    $('#sort').change(function() {
+        var sortType = $(this).val();
+        $.get('/sortData', { sort: sortType }, function(data) {
+            // Clear the table
+            $('tbody').empty();
+
+            // Add the sorted data to the table
+            $.each(data, function(i, user) {
+                $('tbody').append(`
+                    <tr>
+                        <td>${user.id}</td>
+                        <td>
+                            <div class="client">
+                                <div class="client-info">
+                                    <h4>${user.name}</h4>
+                                </div>
+                            </div>
+                        </td>
+                        <td>${user.email}</td>
+                        <td>${user.role}</td>
+                        <td>${user.created_at}</td>
+                        <td>
+                            <div class="actions">
+                                <a href="/users/${user.id}/edit" class="btn-edit"><span class="las la-pen"></span></a>
+                                <form action="/users/${user.id}" method="POST">
+                                    <input type="hidden" name="_token" value="${$('meta[name="csrf-token"]').attr('content')}">
+                                    <input type="hidden" name="_method" value="DELETE">
+                                    <button type="submit" class="btn-delete"><span class="las la-trash"></span></button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                `);
+            });
+        });
+    });
+</script>
+                        </div>
+                    </div>
+
+                    <div>
+                        <table width="100%">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th> USER</th>
+                                    <th> EMAIL</th>
+                                    <th> ROLE</th>
+                                    <th> Created</th>
+                                    <th> ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($users as $user)
+                                <tr>
+                                    <td>{{ $user->id }}</td>
+                                    <td>
+                                        <div class="client">
+                                            <div class="client-info">
+                                                <h4>{{ $user->name }}</h4>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>{{ $user->email }}</td>
+                                    <td>{{ $user->role }}</td>
+                                    <td>{{ $user->created_at }}</td>
+                                    <td>
+                                        <div class="actions">
+                                            <a href="{{ route('users.edit', $user->id) }}" class="btn-edit"><span class="las la-pen"></span></a>
+
+                                            <form action="{{ route('users.destroy', $user->id) }}" method="POST">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn-delete"><span class="las la-trash"></span></button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
 
     </div>
 </body>
-
-<script src="<?php echo asset('js/admin/admin.js')?>"></script>
-<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
 </html>
-@endsection

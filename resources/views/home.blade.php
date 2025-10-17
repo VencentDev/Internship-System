@@ -8,14 +8,14 @@
                 <div class="card-header">{{ __('Dashboard') }}</div>
 
                 <div class="card-body">
-                    @if (session('status'))
+                    @if (session('error'))
                         <div class="alert alert-success" role="alert">
-                            {{ session('status') }}
+                            {{ session('error') }}
                         </div>
                     @endif
                     <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                         <h3> {{ __('Logout') }}</h3>
-                 </a>
+                    </a>
 
                  <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                      @csrf
